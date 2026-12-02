@@ -1,0 +1,11 @@
+target/
+__pycache__/
+*.pyc
+*.log
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+.env
+.env.*
+local-runs/

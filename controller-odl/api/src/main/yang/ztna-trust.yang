@@ -1,0 +1,210 @@
+module ztna-trust {
+  yang-version 1.1;
+  namespace "urn:opendaylight:params:xml:ns:yang:ztna:trust";
+  prefix "ztna-trust";
+
+  // CATATAN: revision TIDAK dibump ke 2026-08-22 walau R5/R6 (Fitur 3+4) ditambah di
+  // bawah -- lihat catatan identik di ztna-auth.yang (package Java ikut nama revision
+  // terbaru, bump akan memecah semua import existing). Pola sama seperti R4.
+
+  revision "2026-08-16" {
+    description
+      "Revisi v4 -- rumus final:
+         [A] Trust_pos = 0.4B + 0.3N + 0.2D + 0.1T  (Jeong & Yang 2025, Eq.1)
+         [B] EWMA warm-start                        (Guo et al. 2023, Eq.4)
+         [C] Risk = 1-(1-R1)(1-R3)                  (Wasif et al. 2026, Sec III-B Eq.1)
+         [D] TS = Trust_pos_smoothed x (1-Risk)     (Mao et al. 2025, Formula 12)
+         [E] 80/60 tiga tingkat                     (Jeong & Yang, pita Allow/MFA/Block)
+         [F] fast-drop 3 siklus + N_quarantine      (prinsip 4 paper on-off attack)
+       Skala SEMUA faktor 0..100, mengikuti skala asli Jeong & Yang.";
+  }
+
+  rpc calculate-trust-score {
+    description
+      "Policy Engine (PE). Semua faktor masuk pada skala 0..100.";
+    input {
+      leaf device-id {
+        type string;
+        mandatory true;
+      }
+      leaf behavior-score {
+        type decimal64 { fraction-digits 2; }
+        description "[A] B -- Jeong & Yang Table 2 item(1)+(3), dihitung ZtnaAuthProvider.";
+      }
+      leaf packet-rate {
+        type decimal64 { fraction-digits 2; }
+        default "0.00";
+        description
+          "Paket/detik terukur. Dipakai untuk [A] N.
+           CATATAN KEJUJURAN: nilai ini dikirim oleh pemanggil RPC (skrip uji
+           mengukurnya dari ovs-ofctl di VM2), BUKAN dibaca sendiri oleh ODL dari
+           statistik OpenFlow. Artinya device yang berbohong soal packet-rate-nya
+           akan dipercaya. Ini keterbatasan yang harus ditulis di bab Keterbatasan;
+           penutupannya = membaca node-connector-statistics dari operational
+           datastore (belum diimplementasi).";
+      }
+      leaf posture-score {
+        type decimal64 { fraction-digits 2; }
+        description "[A] D -- proporsi pemeriksaan postur yang lolos, 0..100.";
+      }
+      leaf port-scan-indicated {
+        type uint8;
+        default 0;
+        description
+          "[C] R1. 0 = tidak ada, 1 = portscan terdeteksi.
+           CATATAN: masih dipicu manual lewat input RPC (simulate-port-scan),
+           belum ada flow-listener nyata.";
+      }
+      leaf failed-login-count {
+        type uint16;
+        default 0;
+        description "[C] R3 -- jumlah gagal-login, dipetakan step function Table 2 item(2).";
+      }
+      leaf icmp-packet-rate {
+        type decimal64 { fraction-digits 2; }
+        default "0.00";
+        description
+          "[C] R4 -- paket ICMP (ping)/detik, TERPISAH dari packet-rate umum ([A] N).
+           Dipakai untuk deteksi ping flood. CATATAN KEJUJURAN sama seperti packet-rate:
+           dikirim oleh pemanggil RPC, bukan diukur sendiri oleh ODL.";
+      }
+      leaf arp-anomaly-indicated {
+        type uint8;
+        default 0;
+        description
+          "[C] R5 -- ARP spoofing. 0 = tidak ada, 1 = MAC berubah untuk IP yang sama
+           di binding table IP-MAC (ZtnaAuthProvider, dicatat saat device pertama
+           kali terlihat login dengan pasangan ip-address+mac-address tertentu).
+           BINER seperti port-scan-indicated (R1): binding table hanya mencatat
+           cocok/tidak-cocok terhadap pasangan pertama yang terlihat, tidak ada
+           'derajat' pelanggaran yang bermakna untuk dinormalisasi seperti R4.
+           CATATAN KEJUJURAN: dihitung ZtnaAuthProvider dari field ip-address/
+           mac-address yang DIKIRIM pemanggil RPC (login/refresh-session), belum
+           ada packet-in listener nyata yang membaca ARP table dari dataplane --
+           pola identik dengan packet-rate/icmp-packet-rate.";
+      }
+      leaf ip-spoofing-indicated {
+        type uint8;
+        default 0;
+        description
+          "[C] R6 -- IP spoofing. 0 = tidak ada, 1 = IP yang diklaim TIDAK cocok
+           dengan MAC pengirim yang tercatat di binding table (arah pemeriksaan
+           terbalik dari R5: R5 dicek per-IP -- 'siapa MAC pemilik IP ini
+           sekarang', R6 dicek per-MAC -- 'IP apa yang berhak dipakai MAC ini'.
+           Dua arah lookup pada TABEL BINDING YANG SAMA, bukan dua mekanisme
+           terpisah). BINER, catatan kejujuran sama seperti arp-anomaly-indicated.";
+      }
+    }
+    output {
+      leaf trust-score {
+        type decimal64 { fraction-digits 1; }
+        description "[D] TS akhir, skala 0..100.";
+      }
+      leaf risk-score {
+        type decimal64 { fraction-digits 3; }
+        description "[C] Risk, skala 0..1.";
+      }
+      leaf trust-positive {
+        type decimal64 { fraction-digits 1; }
+        description "[A] Trust_pos sebelum smoothing.";
+      }
+      leaf trust-positive-smoothed {
+        type decimal64 { fraction-digits 1; }
+        description "[B] Trust_pos setelah EWMA.";
+      }
+      leaf threat-history-score {
+        type decimal64 { fraction-digits 1; }
+        description "[A] T -- turunan dari N_quarantine.";
+      }
+      leaf quarantine-count {
+        type uint16;
+        description "[F] N_quarantine kumulatif seumur hidup device.";
+      }
+      leaf quarantine-active {
+        type boolean;
+        description "[F] true kalau sedang dalam siklus paksa-deny.";
+      }
+      leaf access-allowed {
+        type boolean;
+      }
+    }
+  }
+
+  rpc reset-trust-state {
+    description
+      "Menghapus state trust satu device (atau semua kalau device-id kosong).
+       Dipakai skrip pengujian supaya tiap skenario mulai dari kondisi bersih
+       TANPA perlu restart Karaf.";
+    input {
+      leaf device-id {
+        type string;
+        description "Kosongkan untuk mereset SELURUH device.";
+      }
+    }
+    output {
+      leaf cleared-count { type uint16; }
+    }
+  }
+
+  container trust-config {
+    description
+      "Parameter rumus. Bisa diubah lewat RESTCONF PUT tanpa rebuild.
+       Nilai default di sini HARUS sama dengan konstanta di ZtnaTrustProvider.";
+
+    leaf w-behavior {
+      type decimal64 { fraction-digits 2; }
+      default "0.40";
+      description "Jeong & Yang Eq.1 -- dipakai apa adanya, tanpa renormalisasi.";
+    }
+    leaf w-network   { type decimal64 { fraction-digits 2; } default "0.30"; }
+    leaf w-device    { type decimal64 { fraction-digits 2; } default "0.20"; }
+    leaf w-threat    { type decimal64 { fraction-digits 2; } default "0.10"; }
+
+    leaf packet-rate-baseline {
+      type decimal64 { fraction-digits 2; }
+      default "20.00";
+      description "KATEGORI 1 -- ilustratif, menunggu kalibrasi trafik nyata.";
+    }
+    leaf packet-rate-ceiling {
+      type decimal64 { fraction-digits 2; }
+      default "500.00";
+      description "KATEGORI 1 -- ilustratif, menunggu kalibrasi trafik nyata.";
+    }
+    leaf smoothing-c {
+      type decimal64 { fraction-digits 2; }
+      default "0.80";
+      description "KATEGORI 1 -- Guo hanya menyatakan 0<c<1, tanpa nilai rekomendasi.";
+    }
+
+    leaf v-portscan     { type decimal64 { fraction-digits 2; } default "1.00"; }
+    leaf v-auth-anomaly {
+      type decimal64 { fraction-digits 2; }
+      default "1.00";
+      description
+        "KATEGORI 2 -- disamakan dengan v-portscan: tidak ada dasar empiris untuk
+         membedakan. Sengaja TIDAK dinormalisasi ke jumlah 1 (lihat javadoc noisyOr).";
+    }
+
+    leaf tier-trusted-min {
+      type uint8;
+      default 80;
+      description "[E] Jeong & Yang -- batas Allow.";
+    }
+    leaf tier-restricted-min {
+      type uint8;
+      default 60;
+      description "[E] Jeong & Yang -- batas Block.";
+    }
+
+    leaf critical-risk {
+      type decimal64 { fraction-digits 2; }
+      default "0.85";
+      description "KATEGORI 3 -- kebijakan keamanan, tidak ada di 4 paper karantina.";
+    }
+    leaf quarantine-cycles {
+      type uint8;
+      default 3;
+      description "KATEGORI 3 -- kebijakan keamanan, tidak ada di 4 paper karantina.";
+    }
+  }
+}

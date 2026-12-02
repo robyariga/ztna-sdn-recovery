@@ -1,0 +1,19 @@
+timestamp,run_id,scenario,c_value,rep,phase,elapsed_s,behavior_score,network_score,device_score,threat_history,trust_positive,trust_positive_smoothed,R1,R3,R4,R5,R6,risk_score,trust_score,quarantine_count,quarantine_active,access_allowed,decision,attack_duration_s
+2026-08-24 00:36:19,c0.6_bad_posture_rep1,bad_posture,0.6,1,NORMAL,0,75.00,100.00,100.00,100.00,90.00,78.00,0.00,0.00,0.00,0.00,0.00,0.00,78.00,0,False,True,Restricted,60
+2026-08-24 00:36:29,c0.6_bad_posture_rep1,bad_posture,0.6,1,NORMAL,10,75.00,100.00,100.00,100.00,90.00,82.80,0.00,0.00,0.00,0.00,0.00,0.00,82.80,0,False,True,Trusted,60
+2026-08-24 00:36:40,c0.6_bad_posture_rep1,bad_posture,0.6,1,NORMAL,20,75.00,100.00,100.00,100.00,90.00,85.68,0.00,0.00,0.00,0.00,0.00,0.00,85.68,0,False,True,Trusted,60
+2026-08-24 00:36:50,c0.6_bad_posture_rep1,bad_posture,0.6,1,NORMAL,30,75.00,100.00,100.00,100.00,90.00,87.41,0.00,0.00,0.00,0.00,0.00,0.00,87.41,0,False,True,Trusted,60
+2026-08-24 00:37:00,c0.6_bad_posture_rep1,bad_posture,0.6,1,NORMAL,40,75.00,100.00,100.00,100.00,90.00,88.44,0.00,0.00,0.00,0.00,0.00,0.00,88.44,0,False,True,Trusted,60
+2026-08-24 00:37:10,c0.6_bad_posture_rep1,bad_posture,0.6,1,NORMAL,50,75.00,100.00,100.00,100.00,90.00,89.07,0.00,0.00,0.00,0.00,0.00,0.00,89.07,0,False,True,Trusted,60
+2026-08-24 00:37:20,c0.6_bad_posture_rep1,bad_posture,0.6,1,ATTACK,0,75.00,100.00,0.00,100.00,70.00,81.44,0.00,0.00,0.00,0.00,0.00,0.00,81.44,0,False,True,Trusted,60
+2026-08-24 00:37:30,c0.6_bad_posture_rep1,bad_posture,0.6,1,ATTACK,10,75.00,100.00,0.00,100.00,70.00,76.86,0.00,0.00,0.00,0.00,0.00,0.00,76.86,0,False,True,Restricted,60
+2026-08-24 00:37:40,c0.6_bad_posture_rep1,bad_posture,0.6,1,ATTACK,20,75.00,100.00,0.00,100.00,70.00,74.12,0.00,0.00,0.00,0.00,0.00,0.00,74.12,0,False,True,Restricted,60
+2026-08-24 00:37:51,c0.6_bad_posture_rep1,bad_posture,0.6,1,ATTACK,30,75.00,100.00,0.00,100.00,70.00,72.47,0.00,0.00,0.00,0.00,0.00,0.00,72.47,0,False,True,Restricted,60
+2026-08-24 00:38:01,c0.6_bad_posture_rep1,bad_posture,0.6,1,ATTACK,40,75.00,100.00,0.00,100.00,70.00,71.48,0.00,0.00,0.00,0.00,0.00,0.00,71.48,0,False,True,Restricted,60
+2026-08-24 00:38:11,c0.6_bad_posture_rep1,bad_posture,0.6,1,ATTACK,50,75.00,100.00,0.00,100.00,70.00,70.89,0.00,0.00,0.00,0.00,0.00,0.00,70.89,0,False,True,Restricted,60
+2026-08-24 00:38:21,c0.6_bad_posture_rep1,bad_posture,0.6,1,RECOVERY,0,75.00,100.00,100.00,100.00,90.00,78.53,0.00,0.00,0.00,0.00,0.00,0.00,78.53,0,False,True,Restricted,60
+2026-08-24 00:38:31,c0.6_bad_posture_rep1,bad_posture,0.6,1,RECOVERY,10,75.00,100.00,100.00,100.00,90.00,83.12,0.00,0.00,0.00,0.00,0.00,0.00,83.12,0,False,True,Trusted,60
+2026-08-24 00:38:41,c0.6_bad_posture_rep1,bad_posture,0.6,1,RECOVERY,20,75.00,100.00,100.00,100.00,90.00,85.87,0.00,0.00,0.00,0.00,0.00,0.00,85.87,0,False,True,Trusted,60
+2026-08-24 00:38:51,c0.6_bad_posture_rep1,bad_posture,0.6,1,RECOVERY,30,75.00,100.00,100.00,100.00,90.00,87.52,0.00,0.00,0.00,0.00,0.00,0.00,87.52,0,False,True,Trusted,60
+2026-08-24 00:39:01,c0.6_bad_posture_rep1,bad_posture,0.6,1,RECOVERY,40,75.00,100.00,100.00,100.00,90.00,88.51,0.00,0.00,0.00,0.00,0.00,0.00,88.51,0,False,True,Trusted,60
+2026-08-24 00:39:11,c0.6_bad_posture_rep1,bad_posture,0.6,1,RECOVERY,50,75.00,100.00,100.00,100.00,90.00,89.11,0.00,0.00,0.00,0.00,0.00,0.00,89.11,0,False,True,Trusted,60

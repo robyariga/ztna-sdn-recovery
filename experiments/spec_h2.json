@@ -1,0 +1,194 @@
+[
+ {
+  "scenario": "port_scan",
+  "c_value": "0.6",
+  "rep": 1,
+  "attack_duration": 15,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h2_portscan_duration",
+  "prefix": "h2_portscan_dur15"
+ },
+ {
+  "scenario": "port_scan",
+  "c_value": "0.6",
+  "rep": 2,
+  "attack_duration": 15,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h2_portscan_duration",
+  "prefix": "h2_portscan_dur15"
+ },
+ {
+  "scenario": "port_scan",
+  "c_value": "0.6",
+  "rep": 3,
+  "attack_duration": 15,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h2_portscan_duration",
+  "prefix": "h2_portscan_dur15"
+ },
+ {
+  "scenario": "port_scan",
+  "c_value": "0.6",
+  "rep": 4,
+  "attack_duration": 15,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h2_portscan_duration",
+  "prefix": "h2_portscan_dur15"
+ },
+ {
+  "scenario": "port_scan",
+  "c_value": "0.6",
+  "rep": 1,
+  "attack_duration": 30,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h2_portscan_duration",
+  "prefix": "h2_portscan_dur30"
+ },
+ {
+  "scenario": "port_scan",
+  "c_value": "0.6",
+  "rep": 2,
+  "attack_duration": 30,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h2_portscan_duration",
+  "prefix": "h2_portscan_dur30"
+ },
+ {
+  "scenario": "port_scan",
+  "c_value": "0.6",
+  "rep": 3,
+  "attack_duration": 30,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h2_portscan_duration",
+  "prefix": "h2_portscan_dur30"
+ },
+ {
+  "scenario": "port_scan",
+  "c_value": "0.6",
+  "rep": 4,
+  "attack_duration": 30,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h2_portscan_duration",
+  "prefix": "h2_portscan_dur30"
+ },
+ {
+  "scenario": "port_scan",
+  "c_value": "0.6",
+  "rep": 1,
+  "attack_duration": 45,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h2_portscan_duration",
+  "prefix": "h2_portscan_dur45"
+ },
+ {
+  "scenario": "port_scan",
+  "c_value": "0.6",
+  "rep": 2,
+  "attack_duration": 45,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h2_portscan_duration",
+  "prefix": "h2_portscan_dur45"
+ },
+ {
+  "scenario": "port_scan",
+  "c_value": "0.6",
+  "rep": 3,
+  "attack_duration": 45,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h2_portscan_duration",
+  "prefix": "h2_portscan_dur45"
+ },
+ {
+  "scenario": "port_scan",
+  "c_value": "0.6",
+  "rep": 4,
+  "attack_duration": 45,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h2_portscan_duration",
+  "prefix": "h2_portscan_dur45"
+ },
+ {
+  "scenario": "port_scan",
+  "c_value": "0.6",
+  "rep": 1,
+  "attack_duration": 60,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h2_portscan_duration",
+  "prefix": "h2_portscan_dur60"
+ },
+ {
+  "scenario": "port_scan",
+  "c_value": "0.6",
+  "rep": 2,
+  "attack_duration": 60,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h2_portscan_duration",
+  "prefix": "h2_portscan_dur60"
+ },
+ {
+  "scenario": "port_scan",
+  "c_value": "0.6",
+  "rep": 3,
+  "attack_duration": 60,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h2_portscan_duration",
+  "prefix": "h2_portscan_dur60"
+ },
+ {
+  "scenario": "port_scan",
+  "c_value": "0.6",
+  "rep": 4,
+  "attack_duration": 60,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h2_portscan_duration",
+  "prefix": "h2_portscan_dur60"
+ },
+ {
+  "scenario": "port_scan",
+  "c_value": "0.6",
+  "rep": 1,
+  "attack_duration": 90,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h2_portscan_duration",
+  "prefix": "h2_portscan_dur90"
+ },
+ {
+  "scenario": "port_scan",
+  "c_value": "0.6",
+  "rep": 2,
+  "attack_duration": 90,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h2_portscan_duration",
+  "prefix": "h2_portscan_dur90"
+ },
+ {
+  "scenario": "port_scan",
+  "c_value": "0.6",
+  "rep": 3,
+  "attack_duration": 90,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h2_portscan_duration",
+  "prefix": "h2_portscan_dur90"
+ },
+ {
+  "scenario": "port_scan",
+  "c_value": "0.6",
+  "rep": 4,
+  "attack_duration": 90,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h2_portscan_duration",
+  "prefix": "h2_portscan_dur90"
+ },
+ {
+  "scenario": "port_scan",
+  "c_value": "0.6",
+  "rep": 1,
+  "attack_duration": 120,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h2_portscan_duration",
+  "prefix": "h2_portscan_dur120"
+ },
+ {
+  "scenario": "port_scan",
+  "c_value": "0.6",
+  "rep": 2,
+  "attack_duration": 120,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h2_portscan_duration",
+  "prefix": "h2_portscan_dur120"
+ },
+ {
+  "scenario": "port_scan",
+  "c_value": "0.6",
+  "rep": 3,
+  "attack_duration": 120,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h2_portscan_duration",
+  "prefix": "h2_portscan_dur120"
+ },
+ {
+  "scenario": "port_scan",
+  "c_value": "0.6",
+  "rep": 4,
+  "attack_duration": 120,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h2_portscan_duration",
+  "prefix": "h2_portscan_dur120"
+ }
+]

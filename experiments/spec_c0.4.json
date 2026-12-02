@@ -1,0 +1,242 @@
+[
+ {
+  "scenario": "bad_posture",
+  "c_value": "0.4",
+  "rep": 1,
+  "attack_duration": 60,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h1_main_60s/c0.4",
+  "prefix": "h1_bad_posture_c0.4"
+ },
+ {
+  "scenario": "bad_posture",
+  "c_value": "0.4",
+  "rep": 2,
+  "attack_duration": 60,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h1_main_60s/c0.4",
+  "prefix": "h1_bad_posture_c0.4"
+ },
+ {
+  "scenario": "bad_posture",
+  "c_value": "0.4",
+  "rep": 3,
+  "attack_duration": 60,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h1_main_60s/c0.4",
+  "prefix": "h1_bad_posture_c0.4"
+ },
+ {
+  "scenario": "bad_posture",
+  "c_value": "0.4",
+  "rep": 4,
+  "attack_duration": 60,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h1_main_60s/c0.4",
+  "prefix": "h1_bad_posture_c0.4"
+ },
+ {
+  "scenario": "bad_posture",
+  "c_value": "0.4",
+  "rep": 5,
+  "attack_duration": 60,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h1_main_60s/c0.4",
+  "prefix": "h1_bad_posture_c0.4"
+ },
+ {
+  "scenario": "port_scan",
+  "c_value": "0.4",
+  "rep": 1,
+  "attack_duration": 60,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h1_main_60s/c0.4",
+  "prefix": "h1_port_scan_c0.4"
+ },
+ {
+  "scenario": "port_scan",
+  "c_value": "0.4",
+  "rep": 2,
+  "attack_duration": 60,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h1_main_60s/c0.4",
+  "prefix": "h1_port_scan_c0.4"
+ },
+ {
+  "scenario": "port_scan",
+  "c_value": "0.4",
+  "rep": 3,
+  "attack_duration": 60,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h1_main_60s/c0.4",
+  "prefix": "h1_port_scan_c0.4"
+ },
+ {
+  "scenario": "port_scan",
+  "c_value": "0.4",
+  "rep": 4,
+  "attack_duration": 60,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h1_main_60s/c0.4",
+  "prefix": "h1_port_scan_c0.4"
+ },
+ {
+  "scenario": "port_scan",
+  "c_value": "0.4",
+  "rep": 5,
+  "attack_duration": 60,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h1_main_60s/c0.4",
+  "prefix": "h1_port_scan_c0.4"
+ },
+ {
+  "scenario": "ping_flood",
+  "c_value": "0.4",
+  "rep": 1,
+  "attack_duration": 60,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h1_main_60s/c0.4",
+  "prefix": "h1_ping_flood_c0.4"
+ },
+ {
+  "scenario": "ping_flood",
+  "c_value": "0.4",
+  "rep": 2,
+  "attack_duration": 60,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h1_main_60s/c0.4",
+  "prefix": "h1_ping_flood_c0.4"
+ },
+ {
+  "scenario": "ping_flood",
+  "c_value": "0.4",
+  "rep": 3,
+  "attack_duration": 60,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h1_main_60s/c0.4",
+  "prefix": "h1_ping_flood_c0.4"
+ },
+ {
+  "scenario": "ping_flood",
+  "c_value": "0.4",
+  "rep": 4,
+  "attack_duration": 60,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h1_main_60s/c0.4",
+  "prefix": "h1_ping_flood_c0.4"
+ },
+ {
+  "scenario": "ping_flood",
+  "c_value": "0.4",
+  "rep": 5,
+  "attack_duration": 60,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h1_main_60s/c0.4",
+  "prefix": "h1_ping_flood_c0.4"
+ },
+ {
+  "scenario": "port_scan",
+  "c_value": "0.4",
+  "rep": 1,
+  "attack_duration": 15,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h1_nuance_15s/c0.4",
+  "prefix": "h1n_port_scan_c0.4"
+ },
+ {
+  "scenario": "port_scan",
+  "c_value": "0.4",
+  "rep": 2,
+  "attack_duration": 15,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h1_nuance_15s/c0.4",
+  "prefix": "h1n_port_scan_c0.4"
+ },
+ {
+  "scenario": "port_scan",
+  "c_value": "0.4",
+  "rep": 3,
+  "attack_duration": 15,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h1_nuance_15s/c0.4",
+  "prefix": "h1n_port_scan_c0.4"
+ },
+ {
+  "scenario": "port_scan",
+  "c_value": "0.4",
+  "rep": 4,
+  "attack_duration": 15,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h1_nuance_15s/c0.4",
+  "prefix": "h1n_port_scan_c0.4"
+ },
+ {
+  "scenario": "port_scan",
+  "c_value": "0.4",
+  "rep": 5,
+  "attack_duration": 15,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h1_nuance_15s/c0.4",
+  "prefix": "h1n_port_scan_c0.4"
+ },
+ {
+  "scenario": "ping_flood",
+  "c_value": "0.4",
+  "rep": 1,
+  "attack_duration": 15,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h1_nuance_15s/c0.4",
+  "prefix": "h1n_ping_flood_c0.4"
+ },
+ {
+  "scenario": "ping_flood",
+  "c_value": "0.4",
+  "rep": 2,
+  "attack_duration": 15,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h1_nuance_15s/c0.4",
+  "prefix": "h1n_ping_flood_c0.4"
+ },
+ {
+  "scenario": "ping_flood",
+  "c_value": "0.4",
+  "rep": 3,
+  "attack_duration": 15,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h1_nuance_15s/c0.4",
+  "prefix": "h1n_ping_flood_c0.4"
+ },
+ {
+  "scenario": "ping_flood",
+  "c_value": "0.4",
+  "rep": 4,
+  "attack_duration": 15,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h1_nuance_15s/c0.4",
+  "prefix": "h1n_ping_flood_c0.4"
+ },
+ {
+  "scenario": "ping_flood",
+  "c_value": "0.4",
+  "rep": 5,
+  "attack_duration": 15,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/h1_nuance_15s/c0.4",
+  "prefix": "h1n_ping_flood_c0.4"
+ },
+ {
+  "scenario": "normal",
+  "c_value": "0.4",
+  "rep": 1,
+  "attack_duration": 0,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/normal_baseline/c0.4",
+  "prefix": "normal_c0.4"
+ },
+ {
+  "scenario": "normal",
+  "c_value": "0.4",
+  "rep": 2,
+  "attack_duration": 0,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/normal_baseline/c0.4",
+  "prefix": "normal_c0.4"
+ },
+ {
+  "scenario": "normal",
+  "c_value": "0.4",
+  "rep": 3,
+  "attack_duration": 0,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/normal_baseline/c0.4",
+  "prefix": "normal_c0.4"
+ },
+ {
+  "scenario": "normal",
+  "c_value": "0.4",
+  "rep": 4,
+  "attack_duration": 0,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/normal_baseline/c0.4",
+  "prefix": "normal_c0.4"
+ },
+ {
+  "scenario": "normal",
+  "c_value": "0.4",
+  "rep": 5,
+  "attack_duration": 0,
+  "out_dir": "/home/controller/zta-skripsi/results/paper-recovery-dynamics-redo/normal_baseline/c0.4",
+  "prefix": "normal_c0.4"
+ }
+]

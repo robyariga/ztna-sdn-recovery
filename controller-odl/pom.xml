@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ztna-odl-app : Parent/aggregator POM
+
+  Dibangun & diverifikasi terhadap versi ODL yang TERKONFIRMASI lewat
+  `feature:list -i` di Karaf-mu (rilis Scandium SR3):
+    - org.opendaylight.mdsal        15.0.4
+    - org.opendaylight.controller   12.0.5  (proyek BEDA dari mdsal, walau nama fiturnya mirip)
+    - org.opendaylight.openflowplugin 0.21.3
+    - org.opendaylight.yangtools    14.0.23
+    - org.opendaylight.netconf      10.0.3
+    - org.opendaylight.odlparent    14.3.1  (dipakai features/pom.xml)
+
+  Modul api & impl masing-masing mewarisi org.opendaylight.mdsal:binding-parent:15.0.4
+  secara LANGSUNG (bukan lewat pom ini) : itu sudah membereskan plugin codegen YANG
+  dan pembuatan manifest OSGi secara otomatis. Cek README.md untuk urutan build.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.opendaylight.ztna</groupId>
+  <artifactId>ztna-odl-app</artifactId>
+  <version>1.0.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
+
+  <modules>
+    <module>api</module>
+    <module>impl</module>
+    <module>features</module>
+  </modules>
+</project>

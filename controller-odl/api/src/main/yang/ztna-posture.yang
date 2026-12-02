@@ -1,0 +1,42 @@
+module ztna-posture {
+  yang-version 1.1;
+  namespace "urn:opendaylight:params:xml:ns:yang:ztna:posture";
+  prefix "ztna-posture";
+  revision "2026-08-01" {
+    description "Revisi awal -- laporan & evaluasi postur perangkat.";
+  }
+
+  list posture-report {
+    config false;
+    key "device-id";
+    leaf device-id        { type string; }
+    leaf os-patched        { type boolean; }
+    leaf firewall-enabled  { type boolean; }
+    leaf disk-encrypted    { type boolean; }
+    leaf reported-at       { type string; description "Timestamp ISO-8601 sebagai string."; }
+  }
+
+  rpc submit-posture {
+    description "Menerima laporan postur dari device (setara device_posture.json).";
+    input {
+      leaf device-id        { type string; }
+      leaf os-patched        { type boolean; }
+      leaf firewall-enabled  { type boolean; }
+      leaf disk-encrypted    { type boolean; }
+    }
+    output {
+      leaf accepted { type boolean; }
+    }
+  }
+
+  rpc evaluate-posture {
+    description "Setara trust_engine.calculate_posture_score() versi Python.";
+    input {
+      leaf device-id    { type string; }
+      leaf device-type  { type string; }
+    }
+    output {
+      leaf posture-score { type decimal64 { fraction-digits 1; } }
+    }
+  }
+}

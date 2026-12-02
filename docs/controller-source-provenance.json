@@ -1,0 +1,29 @@
+{
+  "vm_tree": "~/odl",
+  "installed_maven_sources_jar": ".m2/repository/org/opendaylight/ztna/ztna-impl/1.0.0-SNAPSHOT/ztna-impl-1.0.0-SNAPSHOT-sources.jar",
+  "java_matches_current_sources_jar": {
+    "controller-odl/impl/src/main/java/org/opendaylight/ztna/impl/DeviceTrustState.java": true,
+    "controller-odl/impl/src/main/java/org/opendaylight/ztna/impl/ZtnaAuthProvider.java": true,
+    "controller-odl/impl/src/main/java/org/opendaylight/ztna/impl/ZtnaFlowProgrammer.java": true,
+    "controller-odl/impl/src/main/java/org/opendaylight/ztna/impl/ZtnaPolicyProvider.java": true,
+    "controller-odl/impl/src/main/java/org/opendaylight/ztna/impl/ZtnaPostureProvider.java": true,
+    "controller-odl/impl/src/main/java/org/opendaylight/ztna/impl/ZtnaTrustProvider.java": true
+  },
+  "source_sha256": {
+    "controller-odl/api/pom.xml": "b738fbae32a6c910f52d9167266b66f90cb7081f0f9673ec7d2a79322323930e",
+    "controller-odl/api/src/main/yang/ztna-auth.yang": "bb63f9ec7a1213cd68fdc12d1abd8ac3d7bc384542ebf253830e115b4465423f",
+    "controller-odl/api/src/main/yang/ztna-common.yang": "a834e7edb3ea70bf40b91292ab9665931b30650240ca2bf8e0e4d3505de520a6",
+    "controller-odl/api/src/main/yang/ztna-policy.yang": "7bcc5eabecee78052914b15fa4786e2ed9e868936c1df0022aa8f1b377065fc1",
+    "controller-odl/api/src/main/yang/ztna-posture.yang": "8b10d9b4ce9ff3011a79e24c2e74a169677d6696f3628d064691573a7cc8ef88",
+    "controller-odl/api/src/main/yang/ztna-trust.yang": "dcbbd46c06ad0006e15defd26445a7388bd6e60b6dc89e946bb60f030c66fd82",
+    "controller-odl/features/pom.xml": "724c00f05430d54ece34e34bc398d4f4268d1951529457f6ea7dc898812fed81",
+    "controller-odl/impl/pom.xml": "2f7de222c82b8e2f703265cfa595ab3ae1ad0fe304285280febe15deecb29703",
+    "controller-odl/impl/src/main/java/org/opendaylight/ztna/impl/DeviceTrustState.java": "ad9c5d21a888a9603a066fba2f3523c20d409a2903c69fcec6c849c372db469e",
+    "controller-odl/impl/src/main/java/org/opendaylight/ztna/impl/ZtnaAuthProvider.java": "11d290afa937d8e8f2f175003d3ce6535ded9de8ddf6c6ab2695d8f73ad6dc71",
+    "controller-odl/impl/src/main/java/org/opendaylight/ztna/impl/ZtnaFlowProgrammer.java": "c6157408de4c5af24475ffb55138c1a5df64180f4a2ff9043d634a575a350fd1",
+    "controller-odl/impl/src/main/java/org/opendaylight/ztna/impl/ZtnaPolicyProvider.java": "16862f527c3e9e035698ec7c58ac9b75112532a6e78ff92cc818c3127cfe9e00",
+    "controller-odl/impl/src/main/java/org/opendaylight/ztna/impl/ZtnaPostureProvider.java": "1b582dcbdee9a222fdd5176955c0555ac9c681fb81832e19163dd9b2f0b57aee",
+    "controller-odl/impl/src/main/java/org/opendaylight/ztna/impl/ZtnaTrustProvider.java": "96ee4b9c1ca11ac017892eb01c936c0b237ebf9ea94a698c93b1489ac1f7152f",
+    "controller-odl/pom.xml": "a42bc99ccb198ed28108dde4a2c153ab7954e03ea9cd1b86825bab80096f4f66"
+  }
+}

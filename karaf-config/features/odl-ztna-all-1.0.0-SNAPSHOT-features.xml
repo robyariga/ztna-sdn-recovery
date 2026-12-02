@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<features xmlns="http://karaf.apache.org/xmlns/features/v1.6.0" name="odl-ztna-all">
+    <repository>mvn:org.opendaylight.controller/odl-mdsal-broker/12.0.5/xml/features</repository>
+    <repository>mvn:org.opendaylight.openflowplugin/odl-openflowplugin-flow-services/0.21.3/xml/features</repository>
+    <repository>mvn:org.opendaylight.netconf/odl-restconf-all/10.0.3/xml/features</repository>
+    <feature name="odl-ztna-all" description="ZTNA :: Terintegrasi di dalam OpenDaylight :: All" version="1.0.0.SNAPSHOT">
+        <details>odl-ztna-all</details>
+        <feature version="12.0.5" prerequisite="false" dependency="false">odl-mdsal-broker</feature>
+        <feature version="0.21.3" prerequisite="false" dependency="false">odl-openflowplugin-flow-services</feature>
+        <feature version="10.0.3" prerequisite="false" dependency="false">odl-restconf-all</feature>
+        <feature prerequisite="true" dependency="false">wrap</feature>
+        <bundle>mvn:org.opendaylight.ztna/ztna-impl/1.0.0-SNAPSHOT</bundle>
+        <bundle>mvn:org.opendaylight.ztna/ztna-api/1.0.0-SNAPSHOT</bundle>
+        <bundle>mvn:org.xerial/sqlite-jdbc/3.45.0.0</bundle>
+        <bundle>wrap:mvn:de.mkammerer/argon2-jvm/2.11</bundle>
+        <bundle>wrap:mvn:de.mkammerer/argon2-jvm-nolibs/2.11</bundle>
+    </feature>
+</features>

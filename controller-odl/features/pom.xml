@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  odl-ztna-all : feature Karaf tunggal.
+
+  packaging=feature + parent single-feature-parent (versi 14.3.1, TERKONFIRMASI
+  sebagai versi odlparent yang dipakai openflowplugin v0.21.3 : rilis yang SAMA
+  dengan instalasimu) akan meng-generate features.xml secara OTOMATIS dari daftar
+  <dependencies> di bawah. Tidak perlu menulis features.xml manual.
+
+  Dependency dengan <type>xml</type><classifier>features</classifier> berarti
+  "pastikan fitur ODL bawaan ini juga ter-install" (dependency ANTAR-feature),
+  sedangkan dependency biasa (ztna-impl) berarti "masukkan jar ini sebagai bundle".
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.opendaylight.odlparent</groupId>
+    <artifactId>single-feature-parent</artifactId>
+    <version>14.3.1</version>
+    <relativePath/>
+  </parent>
+
+  <groupId>org.opendaylight.ztna</groupId>
+  <artifactId>odl-ztna-all</artifactId>
+  <packaging>feature</packaging>
+  <version>1.0.0-SNAPSHOT</version>
+
+  <name>ZTNA :: Terintegrasi di dalam OpenDaylight :: All</name>
+
+  <dependencies>
+    <!-- bundle kita sendiri -->
+    <dependency>
+      <groupId>org.opendaylight.ztna</groupId>
+      <artifactId>ztna-impl</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+
+    <!-- fitur ODL bawaan yang harus ikut ter-install (nama & versi dari feature:list -i) -->
+    <dependency>
+      <groupId>org.opendaylight.controller</groupId>
+      <artifactId>odl-mdsal-broker</artifactId>
+      <version>12.0.5</version>
+      <classifier>features</classifier>
+      <type>xml</type>
+    </dependency>
+    <dependency>
+      <groupId>org.opendaylight.openflowplugin</groupId>
+      <artifactId>odl-openflowplugin-flow-services</artifactId>
+      <version>0.21.3</version>
+      <classifier>features</classifier>
+      <type>xml</type>
+    </dependency>
+    <dependency>
+      <groupId>org.opendaylight.netconf</groupId>
+      <artifactId>odl-restconf-all</artifactId>
+      <version>10.0.3</version>
+      <classifier>features</classifier>
+      <type>xml</type>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <!--
+        single-feature-parent otomatis mengikat features-test-plugin, yang menyalakan
+        Karaf TERPISAH dari nol di dalam proses build untuk verifikasi (bukan Karaf
+        asli yang dipakai deploy). Container itu perlu mengunduh ULANG seluruh bundle
+        transitif (mdsal, openflowplugin, restconf, dst, bukan cuma jar kita) dalam
+        window 180 detik. Di jaringan lambat, itu keluar sebagai "Bundles states check
+        timeout" walau bundle kita sendiri sudah valid (ztna-api/ztna-impl SUCCESS
+        sebelum tahap ini, jar sudah selesai dibuat). Dimatikan di sini karena bukan
+        indikator kebenaran kode; Karaf asli dengan ~/.m2 terisi tidak mengalami ini.
+      -->
+      <plugin>
+        <groupId>org.opendaylight.odlparent</groupId>
+        <artifactId>features-test-plugin</artifactId>
+        <version>14.3.1</version>
+        <executions>
+          <execution>
+            <id>default</id>
+            <configuration>
+              <skip>true</skip>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

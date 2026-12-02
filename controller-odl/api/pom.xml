@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ztna-api : kompilasi model YANG (src/main/yang) menjadi Java binding.
+
+  Parent langsung ke org.opendaylight.mdsal:binding-parent:15.0.4 : ini TERVERIFIKASI
+  dari source resmi mdsal & openflowplugin rilis yang sama (lihat README.md #Sumber
+  Verifikasi). Parent ini otomatis mengaktifkan yang-maven-plugin (dari yangtools
+  14.0.23) begitu direktori src/main/yang terdeteksi : tidak perlu konfigurasi
+  plugin manual sama sekali.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.opendaylight.mdsal</groupId>
+    <artifactId>binding-parent</artifactId>
+    <version>15.0.4</version>
+    <relativePath/>
+  </parent>
+
+  <groupId>org.opendaylight.ztna</groupId>
+  <artifactId>ztna-api</artifactId>
+  <version>1.0.0-SNAPSHOT</version>
+  <packaging>bundle</packaging>
+
+  <!--
+    Tidak perlu <dependencies> eksplisit untuk yang-common/binding-spec/guava:
+    semua sudah datang dari profile src/main/yang bawaan binding-parent.
+    Kalau nanti ada YANG lain yang mau kamu import (mis. ietf-inet-types),
+    tambahkan dependency-nya di sini.
+  -->
+</project>

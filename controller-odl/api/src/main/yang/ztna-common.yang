@@ -1,0 +1,27 @@
+module ztna-common {
+  yang-version 1.1;
+  namespace "urn:opendaylight:params:xml:ns:yang:ztna:common";
+  prefix "ztna-common";
+  revision "2026-08-01" {
+    description "Revisi awal -- tipe bersama dipakai lintas modul ZTNA.";
+  }
+
+  typedef vlan-decision {
+    type enumeration {
+      enum trusted;
+      enum restricted;
+      enum quarantine;
+    }
+    description "Keputusan akses hasil evaluasi kebijakan.";
+  }
+
+  typedef segment {
+    type enumeration {
+      enum research;
+      enum guest;
+      enum iot;
+      enum server;
+    }
+    description "Segmen jaringan untuk micro-segmentation.";
+  }
+}

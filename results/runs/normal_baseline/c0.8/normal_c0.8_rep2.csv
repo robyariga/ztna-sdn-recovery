@@ -1,0 +1,19 @@
+timestamp,run_id,scenario,c_value,rep,phase,elapsed_s,behavior_score,network_score,device_score,threat_history,trust_positive,trust_positive_smoothed,R1,R3,R4,R5,R6,risk_score,trust_score,quarantine_count,quarantine_active,access_allowed,decision,attack_duration_s
+2026-08-24 06:05:53,c0.8_normal_rep2,normal,0.8,2,NORMAL,0,75.00,100.00,0.00,100.00,70.00,70.00,0.00,0.00,0.00,0.00,0.00,0.00,70.00,0,False,True,Restricted,0
+2026-08-24 06:06:03,c0.8_normal_rep2,normal,0.8,2,NORMAL,10,75.00,100.00,0.00,100.00,70.00,70.00,0.00,0.00,0.00,0.00,0.00,0.00,70.00,0,False,True,Restricted,0
+2026-08-24 06:06:13,c0.8_normal_rep2,normal,0.8,2,NORMAL,20,75.00,100.00,0.00,100.00,70.00,70.00,0.00,0.00,0.00,0.00,0.00,0.00,70.00,0,False,True,Restricted,0
+2026-08-24 06:06:24,c0.8_normal_rep2,normal,0.8,2,NORMAL,30,75.00,100.00,0.00,100.00,70.00,70.00,0.00,0.00,0.00,0.00,0.00,0.00,70.00,0,False,True,Restricted,0
+2026-08-24 06:06:34,c0.8_normal_rep2,normal,0.8,2,NORMAL,40,75.00,100.00,0.00,100.00,70.00,70.00,0.00,0.00,0.00,0.00,0.00,0.00,70.00,0,False,True,Restricted,0
+2026-08-24 06:06:44,c0.8_normal_rep2,normal,0.8,2,NORMAL,50,75.00,100.00,0.00,100.00,70.00,70.00,0.00,0.00,0.00,0.00,0.00,0.00,70.00,0,False,True,Restricted,0
+2026-08-24 06:06:54,c0.8_normal_rep2,normal,0.8,2,NORMAL,60,75.00,100.00,0.00,100.00,70.00,70.00,0.00,0.00,0.00,0.00,0.00,0.00,70.00,0,False,True,Restricted,0
+2026-08-24 06:07:04,c0.8_normal_rep2,normal,0.8,2,NORMAL,70,75.00,100.00,0.00,100.00,70.00,70.00,0.00,0.00,0.00,0.00,0.00,0.00,70.00,0,False,True,Restricted,0
+2026-08-24 06:07:14,c0.8_normal_rep2,normal,0.8,2,NORMAL,80,75.00,100.00,0.00,100.00,70.00,70.00,0.00,0.00,0.00,0.00,0.00,0.00,70.00,0,False,True,Restricted,0
+2026-08-24 06:07:24,c0.8_normal_rep2,normal,0.8,2,NORMAL,91,75.00,100.00,0.00,100.00,70.00,70.00,0.00,0.00,0.00,0.00,0.00,0.00,70.00,0,False,True,Restricted,0
+2026-08-24 06:07:34,c0.8_normal_rep2,normal,0.8,2,NORMAL,101,75.00,100.00,0.00,100.00,70.00,70.00,0.00,0.00,0.00,0.00,0.00,0.00,70.00,0,False,True,Restricted,0
+2026-08-24 06:07:44,c0.8_normal_rep2,normal,0.8,2,NORMAL,111,75.00,100.00,0.00,100.00,70.00,70.00,0.00,0.00,0.00,0.00,0.00,0.00,70.00,0,False,True,Restricted,0
+2026-08-24 06:07:54,c0.8_normal_rep2,normal,0.8,2,NORMAL,121,75.00,100.00,0.00,100.00,70.00,70.00,0.00,0.00,0.00,0.00,0.00,0.00,70.00,0,False,True,Restricted,0
+2026-08-24 06:08:05,c0.8_normal_rep2,normal,0.8,2,NORMAL,131,75.00,100.00,0.00,100.00,70.00,70.00,0.00,0.00,0.00,0.00,0.00,0.00,70.00,0,False,True,Restricted,0
+2026-08-24 06:08:15,c0.8_normal_rep2,normal,0.8,2,NORMAL,141,75.00,100.00,0.00,100.00,70.00,70.00,0.00,0.00,0.00,0.00,0.00,0.00,70.00,0,False,True,Restricted,0
+2026-08-24 06:08:25,c0.8_normal_rep2,normal,0.8,2,NORMAL,151,75.00,100.00,0.00,100.00,70.00,70.00,0.00,0.00,0.00,0.00,0.00,0.00,70.00,0,False,True,Restricted,0
+2026-08-24 06:08:35,c0.8_normal_rep2,normal,0.8,2,NORMAL,161,75.00,100.00,0.00,100.00,70.00,70.00,0.00,0.00,0.00,0.00,0.00,0.00,70.00,0,False,True,Restricted,0
+2026-08-24 06:08:45,c0.8_normal_rep2,normal,0.8,2,NORMAL,171,75.00,100.00,0.00,100.00,70.00,70.00,0.00,0.00,0.00,0.00,0.00,0.00,70.00,0,False,True,Restricted,0

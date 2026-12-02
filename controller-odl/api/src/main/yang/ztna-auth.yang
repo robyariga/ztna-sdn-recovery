@@ -1,0 +1,194 @@
+module ztna-auth {
+  yang-version 1.1;
+  namespace "urn:opendaylight:params:xml:ns:yang:ztna:auth";
+  prefix "ztna-auth";
+
+  import ztna-common { prefix "common"; }
+
+  // CATATAN: revision TIDAK dibump ke 2026-08-22 walau ip-address/mac-address (Fitur
+  // 3+4) ditambah di bawah -- yang-to-sources men-generate nama package Java dari
+  // revision TERBARU (rev260816 -> rev260822), yang akan memecah SEMUA import
+  // existing di ZtnaAuthProvider/ZtnaTrustProvider.java. Pola sama seperti R4
+  // (2026-08-21): dokumentasikan lewat komentar/javadoc kode, bukan revision yang.
+
+  revision "2026-08-16" {
+    description
+      "Revisi v4 -- TANPA mfa-verified (verifikasi faktor tambahan di luar ranah
+       network layer). B kini memakai Jeong & Yang Table 2 item(1) Login Frequency
+       + item(3) Off-Hours Login, menggantikan e^(-dt/tau) yang sitasinya keliru.
+       packet-rate ditambahkan sebagai input supaya dimensi N benar-benar hidup.";
+  }
+
+  list session {
+    config false;
+    key "session-id";
+    leaf session-id { type string; }
+    leaf device-id  { type string; }
+    leaf username   { type string; }
+    leaf expiry     { type string; description "Timestamp ISO-8601 sebagai string."; }
+  }
+
+  rpc login {
+    description "Orkestrator: Auth Gate -> PE -> PA -> PEP.";
+    input {
+      leaf device-id { type string; mandatory true; }
+      leaf username  { type string; mandatory true; }
+      leaf password  { type string; mandatory true; }
+      leaf packet-rate {
+        type decimal64 { fraction-digits 2; }
+        default "0.00";
+        description "Paket/detik terukur di sisi klien. Lihat catatan di ztna-trust.yang.";
+      }
+      leaf icmp-packet-rate {
+        type decimal64 { fraction-digits 2; }
+        default "0.00";
+        description "[C] R4 -- paket ICMP/detik. Lihat catatan di ztna-trust.yang.";
+      }
+      leaf ip-address {
+        type string;
+        description
+          "[C] R5/R6 -- IP sumber yang diklaim device pada request ini. Dipasangkan
+           dengan mac-address, dicatat sebagai binding table IP-MAC pertama kali
+           device (identik pasangan ip+mac) terlihat login. Kosongkan bersama
+           mac-address untuk melewati pemeriksaan binding (R5/R6 tetap 0). Lihat
+           catatan kejujuran di ztna-trust.yang.";
+      }
+      leaf mac-address {
+        type string;
+        description
+          "[C] R5/R6 -- MAC sumber yang diklaim device pada request ini. Lihat
+           ip-address.";
+      }
+    }
+    output {
+      leaf session-id    { type string; }
+      leaf vlan-decision { type common:vlan-decision; }
+      leaf trust-score   { type decimal64 { fraction-digits 1; } }
+      leaf posture-score { type decimal64 { fraction-digits 1; } }
+      leaf behavior-score {
+        type decimal64 { fraction-digits 1; }
+        description "B -- dikeluarkan supaya skrip uji bisa melihat pecahan faktornya.";
+      }
+      leaf network-score {
+        type decimal64 { fraction-digits 1; }
+        description "N -- idem.";
+      }
+      leaf threat-history-score {
+        type decimal64 { fraction-digits 1; }
+        description "T -- idem.";
+      }
+      leaf risk-score    { type decimal64 { fraction-digits 3; } }
+    }
+  }
+
+  rpc refresh-session {
+    description
+      "Continuous verification. TIDAK memanggil verifyCredentials lagi.
+       B item(3) dievaluasi ulang dengan jam saat ini; item(1) beku sepanjang sesi.";
+    input {
+      leaf device-id          { type string; }
+      leaf session-id         { type string; }
+      leaf simulate-port-scan { type uint8; default 0; }
+      leaf packet-rate {
+        type decimal64 { fraction-digits 2; }
+        default "0.00";
+      }
+      leaf icmp-packet-rate {
+        type decimal64 { fraction-digits 2; }
+        default "0.00";
+        description "[C] R4 -- paket ICMP/detik. Lihat catatan di ztna-trust.yang.";
+      }
+      leaf ip-address {
+        type string;
+        description
+          "[C] R5/R6 -- lihat deskripsi identik di input rpc login.";
+      }
+      leaf mac-address {
+        type string;
+        description
+          "[C] R5/R6 -- lihat deskripsi identik di input rpc login.";
+      }
+    }
+    output {
+      leaf new-session-id  { type string; }
+      leaf vlan-decision   { type common:vlan-decision; }
+      leaf trust-score     { type decimal64 { fraction-digits 1; } }
+      leaf posture-score   { type decimal64 { fraction-digits 1; } }
+      leaf behavior-score  { type decimal64 { fraction-digits 1; } }
+      leaf network-score   { type decimal64 { fraction-digits 1; } }
+      leaf threat-history-score { type decimal64 { fraction-digits 1; } }
+      leaf risk-score      { type decimal64 { fraction-digits 3; } }
+    }
+  }
+
+  rpc validate-session {
+    input {
+      leaf device-id  { type string; }
+      leaf session-id { type string; }
+    }
+    output {
+      leaf valid      { type boolean; }
+      leaf username   { type string; }
+      leaf role       { type string; }
+      leaf department { type string; }
+    }
+  }
+
+  rpc reset-auth-state {
+    description
+      "Menghapus state login SATU device (atau semua kalau device-id kosong):
+       failed-login-count DAN hitungan login harian (sumber faktor B item(1)
+       Login Frequency). KELUAR SENGAJA TERPISAH dari ztna-trust:reset-trust-state
+       -- RPC itu cuma menghapus state EWMA/karantina di ZtnaTrustProvider, TIDAK
+       menyentuh state di sini (ZtnaAuthProvider), sehingga sebelumnya device bisa
+       'mengunci diri sendiri' lewat akumulasi login sah dalam sehari (skor B
+       turun berjenjang -> Trust_pos di bawah threshold) TANPA cara reset selain
+       menunggu hari kalender berganti. Dipakai skrip pengujian supaya repetisi
+       skenario pada device_id yang sama benar-benar independen.";
+    input {
+      leaf device-id {
+        type string;
+        description "Kosongkan untuk mereset SELURUH device.";
+      }
+    }
+    output {
+      leaf cleared-failed-login-count { type uint16; }
+      leaf cleared-daily-login-count  { type uint16; }
+    }
+  }
+
+  rpc set-cv-scheduler {
+    description
+      "Menyalakan/mematikan continuous verification otomatis.
+       Interval dalam DETIK supaya pengambilan data eksperimen cepat.
+       CATATAN: nilai interval BELUM punya rujukan akademik -- prinsip adaptif
+       (makin berisiko makin sering) sejalan konsep industri CARTA, tapi angka
+       pastinya masuk daftar kalibrasi, sama seperti smoothing-c.";
+    input {
+      leaf enabled { type boolean; mandatory true; }
+    }
+    output {
+      leaf running          { type boolean; }
+      leaf tracked-sessions { type uint16; }
+    }
+  }
+
+  container cv-config {
+    description "Interval continuous verification per tier, dalam DETIK.";
+    leaf interval-trusted-seconds {
+      type uint16;
+      default 30;
+      description "Device Trusted & Risk=0 -- paling jarang dicek.";
+    }
+    leaf interval-restricted-seconds {
+      type uint16;
+      default 15;
+      description "Device Restricted atau Risk>0 -- zona abu-abu, dipantau lebih ketat.";
+    }
+    leaf interval-probation-seconds {
+      type uint16;
+      default 5;
+      description "Device baru keluar karantina -- paling rawan whitewashing.";
+    }
+  }
+}

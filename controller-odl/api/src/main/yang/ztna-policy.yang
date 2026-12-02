@@ -1,0 +1,72 @@
+module ztna-policy {
+  yang-version 1.1;
+  namespace "urn:opendaylight:params:xml:ns:yang:ztna:policy";
+  prefix "ztna-policy";
+  import ztna-common { prefix "common"; }
+  revision "2026-08-01" {
+    description "Revisi awal -- evaluasi kebijakan RBAC/ABAC & micro-segmentation.";
+  }
+
+  container policy-config {
+    description "Konfigurasi kebijakan -- bisa diubah lewat RESTCONF PUT ke ODL sendiri.";
+
+    container business-hours {
+      leaf start-hour {
+        type uint8 { range "0..23"; }
+        default 6;
+      }
+      leaf end-hour {
+        type uint8 { range "0..24"; }
+        default 18;
+      }
+    }
+
+    list posture-requirement {
+      key "device-type";
+      leaf device-type { type string; }
+      leaf-list required-check { type string; }
+    }
+
+    list rule {
+      key "rule-id";
+      leaf rule-id { type string; }
+      leaf role { type string; }
+      leaf department { type string; }
+      leaf device-type { type string; }
+      leaf min-trust { type uint8; }
+      leaf vlan-decision { type common:vlan-decision; }
+      leaf time-restricted { type boolean; default false; }
+      leaf priority { type uint16; }
+    }
+
+    list segment-acl {
+      key "segment";
+      leaf segment { type common:segment; }
+      leaf-list allowed-segment { type common:segment; }
+    }
+  }
+
+  rpc evaluate-policy {
+    description "Setara policy_decision.evaluate_policy() versi Python.";
+    input {
+      leaf role { type string; }
+      leaf department { type string; }
+      leaf device-type { type string; }
+      leaf trust-score { type decimal64 { fraction-digits 1; } }
+    }
+    output {
+      leaf vlan-decision { type common:vlan-decision; }
+    }
+  }
+
+  rpc enforce-segmentation {
+    description "Setara app.py::enforce_segmentation().";
+    input {
+      leaf device-id { type string; }
+      leaf vlan-decision { type common:vlan-decision; }
+    }
+    output {
+      leaf success { type boolean; }
+    }
+  }
+}
